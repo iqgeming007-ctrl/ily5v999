@@ -1,0 +1,38 @@
+/* =========================================================
+   Miftah — glossary strings + terms
+   ========================================================= */
+Object.assign(UI, {
+  'glossary.eyebrow': T('قاموس المصطلحات', 'Glossaire', 'Glossary'),
+  'glossary.title': T('كل مصطلح في جملة واحدة.', 'Chaque terme en une phrase.', 'Every term in one sentence.'),
+  'glossary.lead': T(
+    'ابحث عن أي كلمة صادفتها في الدرسين، أو صفِّ المصطلحات حسب الدرس. التعريفات قصيرة ومكتوبة بلغة بسيطة.',
+    'Cherche un mot rencontré dans les deux leçons, ou filtre les termes par leçon. Les définitions sont courtes et simples.',
+    'Search for any word you met in either lesson, or filter terms by lesson. Definitions are short and plain.'
+  ),
+  'glossary.searchPlaceholder': T('ابحث عن مصطلح… مثل PWM أو جسر H', 'Chercher un terme… ex. PWM ou pont en H', 'Search for a term… e.g. PWM or H-bridge'),
+  'glossary.all': T('كل المصطلحات', 'Tous les termes', 'All terms'),
+  'glossary.servo': T('مصطلحات السيرفو', 'Termes du servo', 'Servo terms'),
+  'glossary.motors': T('مصطلحات المحرّكات', 'Termes des moteurs', 'Motor terms'),
+  'glossary.count': T('{n} مصطلحًا', '{n} termes', '{n} terms'),
+  'glossary.empty': T('لم نجد مصطلحًا يطابق بحثك. جرّب كلمة أخرى أو بالفرنسية/الإنجليزية.', 'Aucun terme ne correspond. Essaie un autre mot, en français ou en anglais.', 'No matching term. Try another word, in any language.'),
+  'glossary.related': T('يرتبط بـ', 'Lié à', 'Related to'),
+  'glossary.terms': T('مصطلحات', 'Termes', 'Terms')
+});
+
+const GLOSSARY = [
+  { id: 'servo', cat: 'servo', term: T('سيرفو (Servomoteur)', 'Servomoteur', 'Servo motor'), def: T('محرّك يُطلَب منه الذهاب إلى زاوية محدّدة ثم الحفاظ عليها، مثل ذراع الحاجز.', 'Un moteur à qui l’on demande d’atteindre un angle précis puis de le garder, comme le bras d’une barrière.', 'A motor asked to reach a precise angle and then hold it, like a barrier arm.') },
+  { id: 'sg90', cat: 'servo', term: T('SG90', 'SG90', 'SG90'), def: T('طراز شائع وصغير من السيرفو، يعمل عادةً بـ 5V ويتحرّك بين 0° و180° فقط.', 'Un petit servo très répandu, alimenté généralement en 5 V et limité à 0°–180°.', 'A tiny, popular servo, usually powered at 5 V and limited to 0°–180°.') },
+  { id: 'pwm', cat: 'both', term: T('PWM (تعديل عرض النبضة)', 'PWM (modulation de largeur d’impulsion)', 'PWM (pulse-width modulation)'), def: T('إشارة رقمية سريعة التبديل؛ عرض النبضة يضبط زاوية السيرفو، ونسبتها تضبط سرعة محرّك DC.', 'Un signal numérique qui bascule vite ; la largeur d’impulsion règle l’angle du servo et le rapport cyclique règle la vitesse d’un moteur DC.', 'A fast-switching digital signal; pulse width sets a servo’s angle, while its duty cycle sets a DC motor’s speed.') },
+  { id: 'pulse', cat: 'servo', term: T('عرض النبضة', 'Largeur d’impulsion', 'Pulse width'), def: T('مدة بقاء النبضة في الحالة المرتفعة داخل الدورة: 1ms ≈ 0°، 1.5ms ≈ 90°، 2ms ≈ 180°.', 'Durée pendant laquelle l’impulsion reste à l’état haut : 1 ms ≈ 0°, 1,5 ms ≈ 90°, 2 ms ≈ 180°.', 'How long a pulse stays high within one period: 1 ms ≈ 0°, 1.5 ms ≈ 90°, 2 ms ≈ 180°.') },
+  { id: 'period', cat: 'servo', term: T('الدورة (20ms)', 'Période (20 ms)', 'Period (20 ms)'), def: T('المدة الكاملة لتكرار إشارة التحكّم في السيرفو، وتساوي 20ms أي تردد 50Hz.', 'La durée complète d’un cycle du signal servo : 20 ms, soit une fréquence de 50 Hz.', 'The full cycle of a servo signal: 20 ms, which is a 50 Hz frequency.') },
+  { id: 'signal', cat: 'both', term: T('إشارة التحكّم', 'Signal de commande', 'Control signal'), def: T('معلومة صغيرة يرسلها الأردوينو لتحديد الزاوية أو الاتجاه أو السرعة. لا تغذّي المحرّك بالطاقة.', 'Une petite information envoyée par l’Arduino pour fixer l’angle, le sens ou la vitesse. Elle n’alimente pas le moteur.', 'A small piece of information sent by the Arduino to set angle, direction or speed. It does not power the motor.') },
+  { id: 'gnd', cat: 'both', term: T('الأرضي المشترك (GND)', 'Masse commune (GND)', 'Common ground (GND)'), def: T('ربط أرضي الأردوينو ومصدر الطاقة واللوحة القائدة معًا حتى تُقاس كل الإشارات بالنسبة إلى النقطة نفسها.', 'Relier ensemble les masses de l’Arduino, de l’alimentation et du module pour que tous les signaux aient la même référence.', 'Tying Arduino, power supply and driver grounds together so every signal shares the same reference.') },
+  { id: 'extpower', cat: 'both', term: T('تغذية خارجية', 'Alimentation externe', 'External supply'), def: T('مصدر طاقة منفصل للمحرّكات (5V للسيرفو، 6–9V لمحرّكات DC) يحمي منافذ الأردوينو من التيار الزائد.', 'Une source d’énergie séparée pour les moteurs (5 V pour le servo, 6–9 V pour les moteurs DC) qui protège les broches de l’Arduino.', 'A separate power source for motors (5 V for a servo, 6–9 V for DC motors) that protects Arduino pins from excess current.') },
+  { id: 'dcmotor', cat: 'motors', term: T('محرّك DC', 'Moteur DC', 'DC motor'), def: T('محرّك يعمل بالتيار المستمر ويحوّل الطاقة الكهربائية إلى دوران مستمر. عكس قطبيته يعكس اتجاه دورانه.', 'Un moteur à courant continu qui transforme l’énergie électrique en rotation continue. Inverser ses bornes inverse son sens.', 'A direct-current motor that turns electrical energy into continuous rotation. Reversing its terminals reverses its direction.') },
+  { id: 'hbridge', cat: 'motors', term: T('جسر H', 'Pont en H', 'H-bridge'), def: T('تركيبة من أربعة مفاتيح إلكترونية حول المحرّك تسمح بعكس اتجاه التيار، وبالتالي عكس اتجاه الدوران.', 'Un montage de quatre interrupteurs électroniques autour du moteur, permettant d’inverser le courant et donc le sens de rotation.', 'A arrangement of four electronic switches around a motor that reverses current flow, and therefore rotation.') },
+  { id: 'l298n', cat: 'motors', term: 'L298N', def: T('لوحة قيادة فيها جسرا H تشغّل محرّكين DC مستقلّين: جهد محرّكات 5–35V وتيار يصل إلى 2A لكل قناة.', 'Un module de puissance à deux ponts en H pilotant deux moteurs DC indépendants : 5–35 V et jusqu’à 2 A par canal.', 'A dual H-bridge driver board for two independent DC motors: 5–35 V motor supply and up to 2 A per channel.') },
+  { id: 'ena', cat: 'motors', term: 'ENA / ENB', def: T('طرفا تمكين المحرّكين A وB. مع PWM عبر analogWrite يضبطان السرعة، وبعد نزع الوصلة الصغيرة.', 'Broches d’activation des moteurs A et B. Avec le PWM via analogWrite, elles règlent la vitesse, une fois le cavalier retiré.', 'Enable pins for motors A and B. With PWM through analogWrite they set speed, once the jumper is removed.') },
+  { id: 'in1', cat: 'motors', term: 'IN1–IN4', def: T('مداخل اتجاه المحرّكين: (IN1, IN2) للمحرّك A و(IN3, IN4) للمحرّك B. اختلاف الحالتين يعطي دورانًا، وتشابههما يوقف المحرّك.', 'Entrées de sens : (IN1, IN2) pour A et (IN3, IN4) pour B. Deux états différents font tourner, deux états identiques arrêtent.', 'Direction inputs: (IN1, IN2) for A and (IN3, IN4) for B. Different states spin the motor; matching states stop it.') },
+  { id: 'analogwrite', cat: 'motors', term: 'analogWrite()', def: T('دالة Arduino تولّد PWM على منفذ مؤهّل بقيمة من 0 (متوقّف) إلى 255 (أقصى سرعة).', 'Fonction Arduino qui génère un PWM sur une broche compatible, de 0 (arrêt) à 255 (vitesse maximale).', 'An Arduino function that outputs PWM on a capable pin, from 0 (stopped) to 255 (full speed).') },
+  { id: 'coastbrake', cat: 'motors', term: T('توقّف حر / فرملة', 'Arrêt libre / freinage', 'Coast / brake'), def: T('IN1=IN2=LOW: المحرّك يتوقّف بحرية (Coast). IN1=IN2=HIGH: يتوقّف بالفرملة (Brake). كلاهما مع ENA مرتفع.', 'IN1=IN2=LOW : arrêt libre (coast). IN1=IN2=HIGH : arrêt freiné (brake). Les deux avec ENA à l’état haut.', 'IN1=IN2=LOW: the motor coasts to a stop. IN1=IN2=HIGH: the motor brakes. Both with ENA high.') }
+];

@@ -1,0 +1,9 @@
+# Desktop build output (Windows single-file exe — published as a GitHub Release asset, not committed)
+/ILY@5v999.exe
+/desktop/publish/
+/desktop/bin/
+/desktop/obj/
+*.user
+*.suo
+Thumbs.db
+.DS_Store

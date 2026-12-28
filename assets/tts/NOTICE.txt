@@ -1,0 +1,101 @@
+ILY@5v999 - embedded offline text-to-speech (neural Piper voices + eSpeak NG fallback)
+=====================================================================================
+
+All speech engines and voice files listed here are bundled with the application
+and run entirely offline inside the app (WebAssembly + Web Audio). No text or
+audio is ever sent anywhere.
+
+------------------------------------------------------------------------------
+1. Neural voices (default for Arabic, Moroccan Darija and French)
+------------------------------------------------------------------------------
+
+Files:
+  assets/js/piper-core.js      bundled core (ONNX Runtime Web + phonemizer + Piper)
+  assets/js/piper-worker.js    Web Worker hosting the core (keeps the UI responsive)
+  assets/js/piper-engine.js    main-thread facade (window.PiperTTS)
+  assets/tts/piper/ort-wasm-simd.wasm
+  assets/tts/piper/piper_phonemize.wasm
+  assets/tts/piper/piper_phonemize.data
+  assets/tts/piper/ar_JO-kareem-medium.onnx (+ .json)
+  assets/tts/piper/fr_FR-siwis-medium.onnx  (+ .json)
+
+Components:
+
+  a) ONNX Runtime Web 1.18.0 (ort-wasm-simd.wasm, bundled ort code)
+     https://github.com/microsoft/onnxruntime
+     Copyright (c) Microsoft Corporation. Licence: MIT.
+
+  b) Piper (rhasspy/piper) - inference design and voice model format
+     https://github.com/rhasspy/piper
+     Licence: MIT.
+
+  c) piper-phonemize / piper-wasm 1.0.0 (@diffusionstudio/piper-wasm)
+     https://github.com/diffusion-studio/piper-wasm
+     piper_phonemize.js, piper_phonemize.wasm, piper_phonemize.data
+     Licence of the wrapper: MIT.
+     The phonemizer embeds eSpeak NG 1.52.1 (https://github.com/espeak-ng/espeak-ng)
+     and its espeak-ng-data (including the Arabic and French dictionaries), which
+     are distributed under the GNU General Public License v3.0 or later
+     (GPL-3.0-or-later). The full licence text is in LICENSE.txt in this folder.
+
+  d) Voice models from the Piper voices collection
+     https://huggingface.co/rhasspy/piper-voices
+     - ar_JO-kareem-medium.onnx / .onnx.json
+       Arabic (Jordan), speaker "kareem", medium quality, 22.05 kHz.
+       Used for Arabic AND Moroccan Darija (which is written in Arabic script and
+       read with the Arabic voice).
+       Dataset: https://github.com/AliMokhammad/arabicttstrain/ ("License: See URL").
+       Finetuned from the "rdh" base model (medium quality, nl_BE, CC0).
+     - fr_FR-siwis-medium.onnx / .onnx.json
+       French (France), speaker "siwis", medium quality, 22.05 kHz.
+       Dataset: https://datashare.is.ed.ac.uk/handle/10283/2353
+       Licence: Creative Commons Attribution 4.0 (CC-BY 4.0).
+       Finetuned from the U.S. English hifi_tts_92 base model.
+
+  Model files are unmodified copies of the upstream releases (the .onnx.json
+  configs are copied verbatim as well).
+
+------------------------------------------------------------------------------
+2. eSpeak NG fallback voice (built-in, last resort; also used for English when
+   the system has no English voice)
+------------------------------------------------------------------------------
+
+The files
+  assets/js/espeak-engine.js
+  assets/js/espeak-data.js
+contain a WebAssembly build of eSpeak NG 1.52.0 together with its data
+(core, ar, en and fr dictionaries) and a small synthesis wrapper.
+They were generated from the npm package:
+
+  @spelling-creator/spellophone 0.2.1
+  https://github.com/Spelling-Creator/spellophone
+  (directory "packages/spellophone", licence GPL-3.0-or-later,
+   author: Spelling Creator)
+
+eSpeak NG is an open-source speech synthesizer:
+  https://github.com/espeak-ng/espeak-ng
+  Licence: GNU General Public License v3.0 or later (GPL-3.0-or-later)
+
+Both the engine code and the embedded voice data are distributed under
+the GNU General Public License v3.0 or later. The full licence text is
+provided in this folder as LICENSE.txt.
+
+The eSpeak voice is used only as a local fallback when no system voice and no
+neural voice is available for the selected language (Arabic, Moroccan Darija,
+French or English).
+
+Source code for the exact build:
+  - The upstream package source is available at the GitHub URLs above.
+  - The app's own wrapper (assets/js/tts-reader.js) and the Piper facade/worker
+    (assets/js/piper-engine.js, assets/js/piper-worker.js) are part of this
+    project and are not minified.
+  - assets/js/piper-core.js is a generated bundle (ONNX Runtime Web + the
+    unmodified piper_phonemize.js glue + the app's own Piper inference code).
+
+Modifications relative to upstream:
+  - eSpeak: the WASM binary, core data and dictionary files are embedded as
+    base64 strings inside the two JS files so the app can run from file:// and
+    from a single-file desktop build; the dictionary set shipped here is
+    limited to core, en, fr and ar.
+  - Piper: the engine is packaged as one classic script (piper-core.js) plus a
+    hand-written worker; voice files are loaded lazily from assets/tts/piper/.

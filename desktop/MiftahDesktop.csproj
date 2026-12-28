@@ -1,0 +1,42 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+
+    <AssemblyName>ILY@5v999</AssemblyName>
+    <RootNamespace>MiftahDesktop</RootNamespace>
+    <Version>1.5.0</Version>
+    <Product>ILY@5v999 — Labo robotique</Product>
+    <Company>ILY@5v999</Company>
+    <Description>ILY@5v999 — leçons interactives SG90 &amp; L298N (Arduino UNO)</Description>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4402.50" />
+  </ItemGroup>
+
+  <!-- The whole web app (index.html + assets) is embedded into the executable. -->
+  <ItemGroup>
+    <EmbeddedResource Include="..\index.html" LogicalName="www/index.html" />
+    <EmbeddedResource Include="..\assets\**\*" LogicalName="www/assets/%(RecursiveDir)%(Filename)%(Extension)" />
+    <Compile Remove="publish\**" />
+    <None Remove="publish\**" />
+  </ItemGroup>
+
+</Project>
