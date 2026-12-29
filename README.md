@@ -4,8 +4,8 @@
 
 تطبيق ويب ثابت بالكامل: **بدون إنترنت، وبدون خطوة بناء** — يفتح إمّا من `index.html` في أي متصفح، وإمّا كتطبيق سطح مكتب مستقل على Windows عبر **`ILY@5v999.exe`**، وفيه **زرّ قراءة صوتية يقرأ كل محتوى الصفحة باللغة المختارة** (بصوت النظام إن توفّر، أو بأصوات عصبية مدمجة واضحة تعمل دون إنترنت للعربية والدارجة والفرنسية).
 
-> 🌐 **جرّبه مباشرة فالمتصفح**: <https://iqgeming007-ctrl.github.io/ily5v999/>
-> ⬇️ **حمّل نسخة Windows**: [ILY@5v999.exe (~214 ميغابايت)](https://github.com/iqgeming007-ctrl/ily5v999/releases/latest/download/ILY@5v999.exe) — أو من زرّ **«تحميل التطبيق»** داخل الموقع.
+> 🌐 **الموقع الرسمي (صفحة عرض خفيفة)**: <https://iqgeming007-ctrl.github.io/ily5v999/> — ثلاث لقطات متحرّكة GIF من التطبيق، وزرّ التحميل، ورابط إنستغرام، بأربع لغات.
+> ⬇️ **حمّل نسخة Windows**: [ILY@5v999.exe (~214 ميغابايت)](https://github.com/iqgeming007-ctrl/ily5v999/releases/latest/download/ILY@5v999.exe) — أو من زرّ **«تحميل التطبيق»** في الموقع.
 
 ---
 
@@ -34,10 +34,11 @@
 - يُحفظ تقدّمك (اللغة، السمة، الدروس المكتملة، نتائج الاختبارات) تلقائيًا في متصفحك عبر `localStorage` تحت المفتاح `miftah.persist.v1`.
 - لمسح التقدّم: زرّ **«إعادة ضبط التقدّم»** أسفل الشريط الجانبي.
 
-### الطريقة ج — من الإنترنت (GitHub Pages)
-1. افتح **<https://iqgeming007-ctrl.github.io/ily5v999/>** من أي جهاز أو هاتف — نفس التطبيق، مع الأصوات العصبية (تُحمَّل عند أوّل استعمال).
-2. لتحميل النسخة المستقلّة لويندوز: زرّ **«تحميل التطبيق / Download»** داخل الموقع (الصفحة الرئيسية، الشريط الجانبي، والتذييل)، أو الرابط المباشر: <https://github.com/iqgeming007-ctrl/ily5v999/releases/latest/download/ILY@5v999.exe>.
-3. التقدّم والملاحظات تُحفظ محليًّا في متصفح كل زائر (لا يوجد خادم حسابات). زرّ التحميل يظهر على الويب فقط ويُخفى تلقائيًّا داخل `ILY@5v999.exe`.
+### الطريقة ج — الموقع الرسمي على الإنترنت (GitHub Pages)
+1. افتح **<https://iqgeming007-ctrl.github.io/ily5v999/>** من أي جهاز أو هاتف: صفحة عرض خفيفة تعرض **ثلاث لقطات متحرّكة (GIF)** من التطبيق — الصفحة الرئيسية، درس السيرفو SG90، ودرس محرّكات DC وجسر L298N — مع زرّ التحميل ورابط إنستغرام `ilyasv999`، بأربع لغات (العربية، الدارجة، الفرنسية، الإنجليزية) وسمتين فاتحة وداكنة.
+2. الصفحة نفسها لا تشغّل التطبيق التفاعلي؛ لتجربته كاملًا في المتصفح افتح `index.html` محليًّا (الطريقة ب) أو شغّل `ILY@5v999.exe` (الطريقة أ).
+3. لتحميل النسخة المستقلّة لويندوز مباشرة: <https://github.com/iqgeming007-ctrl/ily5v999/releases/latest/download/ILY@5v999.exe>.
+4. ملفات الصفحة موجودة في مجلد `docs/` (منفصلة تمامًا عن ملفات التطبيق في الجذر، ولا تُدمج داخل `ILY@5v999.exe`)، وتفاصيل نشرها وتحديثها في القسم 11.
 
 > **بناء `ILY@5v999.exe` من المصدر** (اختياري، للمطوّرين): المصدر في `desktop/MiftahDesktop.csproj` مع `Program.cs` و`MainForm.cs` و`app.manifest` و`app.ico` (أيقونة التطبيق). يُبنى بأمر واحد من مجلد `درس`:
 > `dotnet publish desktop/MiftahDesktop.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -p:DebugType=none -o desktop/publish`
@@ -192,6 +193,18 @@
 │  ├─ app.manifest          دعم DPI العالي + صلاحيات عادية
 │  ├─ app.ico / app.png     أيقونة التطبيق (مولّدة بـ make-icon.ps1)
 │  └─ publish/              مخرجات آخر بناء (ILY@5v999.exe …)
+├─ docs/                    الموقع الرسمي على GitHub Pages (صفحة العرض فقط — لا يدخل في بناء الـ exe)
+│  ├─ index.html            الصفحة (عربي افتراضيًّا + وسوم SEO: title/description/OG/Twitter + JSON-LD)
+│  ├─ site.css              تنسيقات الصفحة (نفس ألوان التطبيق، سمتان فاتحة/داكنة، RTL/LTR، تجاوب)
+│  ├─ site.js               ترجمة الواجهة (ar/ma/fr/en) + تبديل السمة + حركات الظهور عند التمرير
+│  ├─ .nojekyll             تعطيل Jekyll داخل مجلد النشر
+│  ├─ robots.txt            السماح بفهرسة الموقع + الإشارة إلى sitemap.xml
+│  ├─ sitemap.xml           خريطة الموقع (الرابط الرئيسي + صورة OG واللقطات الثلاث)
+│  ├─ site.webmanifest      بيانات تطبيق الويب (الاسم، الأيقونات، الألوان، RTL)
+│  └─ assets/
+│     ├─ gif/               01-home.gif · 02-servo.gif · 03-motors.gif (960×636)
+│     ├─ fonts/             نسخ من خطوط Cairo / Space Grotesk / JetBrains Mono
+│     └─ img/               أيقونات المنصّة (16/32/180/192/512 + maskable) و favicon.svg و og-cover.png (1200×630)
 └─ assets/
    ├─ css/
    │  └─ styles.css         كل التنسيقات (سمات، RTL/LTR، تجاوب، حركات، طبقة التبسيط، مشغّل الصوت)
@@ -261,7 +274,10 @@
 - **تعديل أو إضافة شرح مبسّط / سؤال شائع**: حرّر `SERVO.simple` / `MOTORS.simple` و`SERVO.wiring.checklist` / `MOTORS.wiring.checklist` و`SERVO.faq` / `MOTORS.faq` في `data-extra-a..d.js` (النصوص كلها عبر `T('عربي', 'français', 'English')`)، ثم **أعد بناء `ILY@5v999.exe`** إن كنت تستعمله.
 - **تعديل ما تقرأه القراءة الصوتية**: المحدّدات في `TTS_SELECTOR` و`TTS_SKIP` أعلى `tts-reader.js`؛ اللغة تتبع `state.lang` تلقائيًا.
 - **تغيير اسم/رابط إنستغرام**: عدّل الثابت `IG_HANDLE` في أعلى `assets/js/app-core.js` (`ilyasv999` حاليًا)؛ يُبنى الرابط تلقائيًا `https://www.instagram.com/<IG_HANDLE>/` في الشريط العلوي والشريط الجانبي والتذييل. نصّ التلميح/الوصف في `UI['ig.follow']` (`views-options.js` + `data-darija.js`).
-- **تغيير رابط تحميل التطبيق**: عدّل `DL_URL` في `assets/js/app-core.js` (يشير افتراضيًّا إلى أحدث Release)؛ النصوص في `UI['dl.btn']` و`UI['dl.short']` و`UI['dl.aria']` (`views-options.js` + `data-darija.js`).
+- **تغيير رابط تحميل التطبيق**: في التطبيق عدّل `DL_URL` في `assets/js/app-core.js` (يشير افتراضيًّا إلى أحدث Release)؛ النصوص في `UI['dl.btn']` و`UI['dl.short']` و`UI['dl.aria']` (`views-options.js` + `data-darija.js`). وفي الصفحة التعريفية عدّل الرابط في `docs/index.html` (زرّا التحميل + `downloadUrl` في JSON-LD).
+- **تعديل نصوص الصفحة التعريفية (`docs/`)**: النصوص الثابتة (العربية، لتحسين الفهرسة) في `docs/index.html`، وترجمات اللغات الأربع في كائن `I18N` أعلى `docs/site.js` (نفس المفاتيح في اللغات الأربع)، ووسوم SEO (العنوان، الوصف، OG/Twitter، JSON-LD) في `<head>` بـ `docs/index.html`. لا يحتاج ذلك إعادة بناء `ILY@5v999.exe`.
+- **تغيير لقطات الصفحة التعريفية**: استبدل الصور الثلاث في `docs/assets/gif/` بنفس الأسماء (يُفضّل 960×636) وحدّث `alt`/الوصف في `docs/index.html` و`docs/site.js` إن تغيّر مضمونها، وحدّث روابط الصور في `docs/sitemap.xml` و`docs/index.html` (JSON-LD) إن أضفت/حذفت لقطة.
+- **تعديل ألوان الصفحة التعريفية**: متغيّرات `:root` و`html[data-theme='dark']` أعلى `docs/site.css` (مطابقة لسمة التطبيق).
 
 ---
 
@@ -293,12 +309,15 @@
 
 ## 11. النشر على GitHub Pages / Publication
 
-- **الموقع**: <https://iqgeming007-ctrl.github.io/ily5v999/> — يُنشر تلقائيًّا من الفرع `main` في المستودع <https://github.com/iqgeming007-ctrl/ily5v999> (GitHub Pages + `.nojekyll`).
+- **الموقع الرسمي**: <https://iqgeming007-ctrl.github.io/ily5v999/> — منشور من مجلد **`docs/`** في الفرع `main` بالمستودع <https://github.com/iqgeming007-ctrl/ily5v999> (GitHub Pages + `.nojekyll`). الصفحة صفحة عرض خفيفة: ثلاث لقطات GIF + زرّ التحميل + إنستغرام، ولا تعرض التطبيق التفاعلي نفسه.
+- **تحديث الصفحة**: عدّل ملفات `docs/` ثم:
+  `git add docs README.md && git commit -m "..." && git push` — يُعيد GitHub Pages النشر تلقائيًّا خلال دقيقة تقريبًا. **لا حاجة لإعادة بناء `ILY@5v999.exe`** لأن ملف الـ csproj يدمج فقط `index.html` و`assets/` في الجذر.
+- **مصدر النشر (مرّة واحدة)**: من إعدادات المستودع: Settings ← Pages ← Source: *Deploy from a branch* ← الفرع `main` والمجلد `/docs` (أو عبر الـ API: `PUT /repos/iqgeming007-ctrl/ily5v999/pages` بالحمولة `{"source":{"branch":"main","path":"/docs"}}`).
+- **اللقطات المتحرّكة (GIF)**: سُجّلت من التطبيق الحقيقي عبر Chrome بلا واجهة (CDP) بدقّة عرض 1280×848 ثم صُغّرت إلى 960×636، وبُنيت بترميز فروق بين الإطارات (إطارات PNG للصفحة الرئيسية وJPEG للدرسين، لوحة ألوان لكل إطار، تأخير زمني حقيقي، وتكرار لا نهائي). لتحديثها: أعد التسجيل بنفس الطريقة ثم استبدل الملفات الثلاثة في `docs/assets/gif/` وحدّث `lastmod` في `docs/sitemap.xml`.
+- **SEO والفهرسة**: صفحات `docs/` تتضمّن `<title>` يبدأ بـ `ILY@5v999`، و`description`، ووسوم Open Graph وTwitter بغلاف `og-cover.png` (1200×630)، وبيانات منظّمة JSON-LD (`WebSite` + `SoftwareApplication` + `Person`)، و`canonical`، و`robots.txt`، و`sitemap.xml`. لطلب الفهرسة في Google: أضف الموقع في [Google Search Console](https://search.google.com/search-console) وأرسل `https://iqgeming007-ctrl.github.io/ily5v999/sitemap.xml` ثم استعمل «طلب الفهرسة» للرابط الرئيسي؛ الفهرسة والترتيب يعتمدان على Google ولا يمكن ضمانهما فورًا.
 - **النسخة التنفيذية**: لا تُرفع إلى Git (أكبر من حدّ GitHub البالغ 100 ميغابايت للملف الواحد)؛ بل تُرفق كملف Release باسم `ILY@5v999.exe`. رابط التحميل الثابت:
-  `https://github.com/iqgeming007-ctrl/ily5v999/releases/latest/download/ILY@5v999.exe` — وهو المستعمل في زرّ «تحميل التطبيق» عبر `DL_URL`.
-- **تحديث الموقع**: عدّل الملفات ثم:
-  `git add -A && git commit -m "..." && git push` — يُعيد GitHub Pages النشر تلقائيًّا خلال دقيقة تقريبًا.
-- **إصدار جديد من التطبيق**: بدّل `<Version>` في `desktop/MiftahDesktop.csproj`، أعد بناء `ILY@5v999.exe`، ثم أنشئ Release جديدًا (وسم مثل `v1.5.0`) وأرفق الملف التنفيذي؛ سيستعمل زرّ التحميل (`releases/latest`) الإصدار الجديد تلقائيًّا دون تغيير أي شيء في الموقع.
+  `https://github.com/iqgeming007-ctrl/ily5v999/releases/latest/download/ILY@5v999.exe` — وهو المستعمل في زرّ «تحميل التطبيق» في التطبيق وفي صفحة `docs/`.
+- **إصدار جديد من التطبيق**: بدّل `<Version>` في `desktop/MiftahDesktop.csproj`، أعد بناء `ILY@5v999.exe`، ثم أنشئ Release جديدًا (وسم مثل `v1.5.0`) وأرفق الملف التنفيذي؛ سيستعمل زرّ التحميل (`releases/latest`) الإصدار الجديد تلقائيًّا. وإن تغيّر رقم الإصدار أو حجمه فحدّث أيضًا نصّ `cta.note` في `docs/site.js` و`docs/index.html` وقيمة `softwareVersion`/`fileSize` في JSON-LD داخل `docs/index.html`.
 - **ملاحظة عن الحجم**: المستودع يتضمّن ملفّي الصوت العصبي (~60 ميغابايت لكلٍّ) وملفات WASM (~28 ميغابايت)، لذا أوّل رفع قد يستغرق بضع دقائق حسب سرعة الإنترنت.
 
 *ILY@5v999 — مختبر الروبوتيك · Labo robotique · Robotics lab*

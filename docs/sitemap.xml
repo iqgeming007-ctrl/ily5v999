@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://iqgeming007-ctrl.github.io/ily5v999/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://iqgeming007-ctrl.github.io/ily5v999/assets/img/og-cover.png</image:loc>
+      <image:title>ILY@5v999 — تعلّم الروبوتيك مع Arduino UNO</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://iqgeming007-ctrl.github.io/ily5v999/assets/gif/01-home.gif</image:loc>
+      <image:title>ILY@5v999 — الصفحة الرئيسية</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://iqgeming007-ctrl.github.io/ily5v999/assets/gif/02-servo.gif</image:loc>
+      <image:title>ILY@5v999 — درس السيرفو SG90</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://iqgeming007-ctrl.github.io/ily5v999/assets/gif/03-motors.gif</image:loc>
+      <image:title>ILY@5v999 — درس محرّكات DC وجسر L298N</image:title>
+    </image:image>
+  </url>
+</urlset>

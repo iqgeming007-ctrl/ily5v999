@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://iqgeming007-ctrl.github.io/ily5v999/sitemap.xml

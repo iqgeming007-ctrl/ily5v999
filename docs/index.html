@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>ILY@5v999 — تطبيق تعلّم الروبوتيك مع Arduino UNO | SG90 و L298N</title>
+  <meta name="description" content="ILY@5v999 تطبيق تفاعلي لتعلّم الروبوتيك مع Arduino UNO: درس السيرفو SG90، محرّكات DC وجسر L298N، محاكيات حيّة، اختبارات ومشاريع عملية. متوفّر مجانًا لويندوز.">
+  <meta name="keywords" content="ILY@5v999, ILY 5v999, ily5v999, ilyasv999, تطبيق ILY@5v999, مختبر الروبوتيك, Arduino UNO, SG90, سيرفو SG90, L298N, محركات DC, محرّكات DC, روبوتيك, تعلم الروبوتيك, تعلّم الروبوتيك, محاكي Arduino, دروس تفاعلية, تطبيق ويندوز, robotique, robotics">
+  <meta name="author" content="ILY@5v999">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="googlebot" content="index, follow, max-image-preview:large">
+  <meta name="application-name" content="ILY@5v999">
+  <meta name="apple-mobile-web-app-title" content="ILY@5v999">
+  <meta name="theme-color" content="#F5F1E8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#071517" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
+  <meta name="format-detection" content="telephone=no">
+
+  <link rel="canonical" href="https://iqgeming007-ctrl.github.io/ily5v999/">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="assets/img/favicon-16.png" sizes="16x16" type="image/png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" sizes="180x180">
+  <link rel="manifest" href="site.webmanifest">
+
+  <link rel="preload" href="assets/fonts/cairo-arabic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="site.css">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ILY@5v999">
+  <meta property="og:title" content="ILY@5v999 — تطبيق تعلّم الروبوتيك مع Arduino UNO">
+  <meta property="og:description" content="دروس تفاعلية ومحاكيات حيّة لتعلّم السيرفو SG90، محرّكات DC وجسر L298N مع Arduino UNO. تطبيق مجاني لويندوز بأربع لغات.">
+  <meta property="og:url" content="https://iqgeming007-ctrl.github.io/ily5v999/">
+  <meta property="og:locale" content="ar_MA">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:image" content="https://iqgeming007-ctrl.github.io/ily5v999/assets/img/og-cover.png">
+  <meta property="og:image:secure_url" content="https://iqgeming007-ctrl.github.io/ily5v999/assets/img/og-cover.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="ILY@5v999 — تعلّم الروبوتيك مع Arduino UNO: السيرفو SG90، محرّكات DC وجسر L298N">
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ILY@5v999 — تطبيق تعلّم الروبوتيك مع Arduino UNO">
+  <meta name="twitter:description" content="دروس تفاعلية ومحاكيات حيّة لتعلّم السيرفو SG90، محرّكات DC وجسر L298N مع Arduino UNO. تطبيق مجاني لويندوز بأربع لغات.">
+  <meta name="twitter:image" content="https://iqgeming007-ctrl.github.io/ily5v999/assets/img/og-cover.png">
+  <meta name="twitter:image:alt" content="ILY@5v999 — تعلّم الروبوتيك مع Arduino UNO">
+
+  <!-- Apply saved theme & language before first paint (avoids a flash) -->
+  <script>
+    (function () {
+      try {
+        var d = document.documentElement;
+        var t = localStorage.getItem('ily.landing.theme');
+        if (t !== 'dark' && t !== 'light') t = 'light';
+        d.setAttribute('data-theme', t);
+        var l = localStorage.getItem('ily.landing.lang');
+        if (l === 'ar' || l === 'ma' || l === 'fr' || l === 'en') {
+          d.setAttribute('lang', l);
+          d.setAttribute('dir', (l === 'fr' || l === 'en') ? 'ltr' : 'rtl');
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://iqgeming007-ctrl.github.io/ily5v999/#website",
+        "url": "https://iqgeming007-ctrl.github.io/ily5v999/",
+        "name": "ILY@5v999",
+        "alternateName": ["ILY@5v999 — مختبر الروبوتيك", "ILY@5v999 Robotic Lab", "ILY@5v999 Robotics App", "ily5v999"],
+        "description": "الموقع الرسمي لتطبيق ILY@5v999 لتعلّم الروبوتيك مع Arduino UNO: السيرفو SG90، محرّكات DC وجسر L298N.",
+        "inLanguage": ["ar", "fr", "en"],
+        "publisher": { "@id": "https://iqgeming007-ctrl.github.io/ily5v999/#person" }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://iqgeming007-ctrl.github.io/ily5v999/#app",
+        "name": "ILY@5v999",
+        "alternateName": "ILY@5v999 — مختبر الروبوتيك",
+        "url": "https://iqgeming007-ctrl.github.io/ily5v999/",
+        "description": "تطبيق سطح مكتب تفاعلي لتعلّم الروبوتيك مع Arduino UNO: درس السيرفو SG90، محرّكات DC وجسر L298N مع محاكيات حيّة واختبارات ومشاريع عملية، بأربع لغات (العربية، الدارجة، الفرنسية، الإنجليزية).",
+        "applicationCategory": "EducationalApplication",
+        "applicationSubCategory": "Robotics learning",
+        "operatingSystem": "Windows 10, Windows 11",
+        "softwareVersion": "1.5.0",
+        "fileSize": "224828479",
+        "downloadUrl": "https://github.com/iqgeming007-ctrl/ily5v999/releases/latest/download/ILY@5v999.exe",
+        "releaseNotes": "https://github.com/iqgeming007-ctrl/ily5v999/releases",
+        "inLanguage": ["ar", "fr", "en"],
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "image": "https://iqgeming007-ctrl.github.io/ily5v999/assets/img/og-cover.png",
+        "screenshot": [
+          "https://iqgeming007-ctrl.github.io/ily5v999/assets/gif/01-home.gif",
+          "https://iqgeming007-ctrl.github.io/ily5v999/assets/gif/02-servo.gif",
+          "https://iqgeming007-ctrl.github.io/ily5v999/assets/gif/03-motors.gif"
+        ],
+        "featureList": [
+          "درس تفاعلي للسيرفو SG90 مع محاكي للزاوية وإشارة PWM",
+          "درس محرّكات DC وجسر L298N مع محاكي وقراءة حيّة للمنافذ",
+          "اختبارات ومشاريع عملية وقاموس مصطلحات",
+          "أربع لغات: العربية، الدارجة، الفرنسية، الإنجليزية",
+          "قارئ صوتي محلي يعمل دون إنترنت"
+        ],
+        "author": { "@id": "https://iqgeming007-ctrl.github.io/ily5v999/#person" },
+        "publisher": { "@id": "https://iqgeming007-ctrl.github.io/ily5v999/#person" }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://iqgeming007-ctrl.github.io/ily5v999/#person",
+        "name": "ILY@5v999",
+        "alternateName": "ilyasv999",
+        "url": "https://iqgeming007-ctrl.github.io/ily5v999/",
+        "sameAs": [
+          "https://www.instagram.com/ilyasv999/",
+          "https://github.com/iqgeming007-ctrl"
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#showcase" data-i18n="skip">تجاوز إلى اللقطات</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./" aria-label="ILY@5v999">
+        <span class="brand-mark">
+          <svg width="42" height="42" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+            <rect width="44" height="44" rx="13" fill="#F46B3C"/>
+            <path d="M10 23h7l3.2-8 4.8 15 3-7H34" stroke="#102A2B" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="34" cy="23" r="2.6" fill="#FFF7E8"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong dir="ltr">ILY@5v999</strong>
+          <small data-i18n="brand.tag">مختبر الروبوتيك</small>
+        </span>
+      </a>
+
+      <div class="header-actions">
+        <a class="ig-link" href="https://www.instagram.com/ilyasv999/" target="_blank" rel="noopener noreferrer" aria-label="حساب إنستغرام ilyasv999" data-i18n-aria="ig.aria">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.1" cy="6.9" r="1.1" fill="currentColor" stroke="none"/></svg>
+          <span dir="ltr">ilyasv999</span>
+        </a>
+
+        <label class="lang-wrap">
+          <span class="sr-only" data-i18n="lang.aria">اختر اللغة</span>
+          <svg class="ico-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.4 4 5.5 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.5-4-9s1.4-6.6 4-9Z"/></svg>
+          <select id="langSelect" aria-label="اختر اللغة" data-i18n-aria="lang.aria">
+            <option value="ar" lang="ar">العربية</option>
+            <option value="ma" lang="ar">الدارجة</option>
+            <option value="fr" lang="fr">Français</option>
+            <option value="en" lang="en">English</option>
+          </select>
+          <svg class="ico-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9.5 6 6 6-6"/></svg>
+        </label>
+
+        <button id="themeBtn" class="icon-btn" type="button" aria-label="تبديل الوضع الليلي" data-i18n-aria="theme.aria" aria-pressed="false">
+          <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+          <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 14.2A8.4 8.4 0 0 1 9.8 3.8a8.4 8.4 0 1 0 10.4 10.4Z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ======================= hero ======================= -->
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="wrap hero-inner">
+        <p class="kicker"><span class="dot" aria-hidden="true"></span><span data-i18n="hero.kicker">تطبيق سطح المكتب · Windows 10/11 · مجاني</span></p>
+
+        <h1 id="heroTitle">
+          <span class="h1-brand" dir="ltr">ILY@5v999</span><span class="h1-sep" aria-hidden="true"></span><span class="h1-slogan" data-i18n="hero.h1">من فكرة… إلى روبوت يتحرّك.</span>
+        </h1>
+
+        <p class="lead" data-i18n="hero.lead">تطبيق تفاعلي لتعلّم الروبوتيك مع Arduino UNO: السيرفو SG90، محرّكات DC وجسر L298N — دروس مبسّطة، محاكيات تعمل مباشرة، اختبارات ومشاريع عملية.</p>
+
+        <div class="hero-cta">
+          <a class="dl-btn" href="https://github.com/iqgeming007-ctrl/ily5v999/releases/latest/download/ILY@5v999.exe" target="_blank" rel="noopener noreferrer" aria-label="تحميل تطبيق ILY@5v999 لويندوز (ملف exe)" data-i18n-aria="cta.aria">
+            <span class="dl-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11.5M7.5 11.5 12 16l4.5-4.5"/><path d="M4.5 19.5h15"/></svg>
+            </span>
+            <span class="dl-text">
+              <strong data-i18n="cta.label">تحميل التطبيق لويندوز</strong>
+              <small data-i18n="cta.note">الإصدار 1.5.0 · 64 بت · ≈ 214 ميغابايت</small>
+            </span>
+          </a>
+        </div>
+
+        <ul class="chips">
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.8 12.6 4.7 4.7L19.4 7.4"/></svg>
+            <span data-i18n="chip1">4 لغات: العربية · الدارجة · الفرنسية · الإنجليزية</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.8 12.6 4.7 4.7L19.4 7.4"/></svg>
+            <span data-i18n="chip2">محاكيات حيّة واختبارات تفاعلية</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.8 12.6 4.7 4.7L19.4 7.4"/></svg>
+            <span data-i18n="chip3">يعمل دون إنترنت بعد التثبيت</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ======================= showcase: 3 GIFs only ======================= -->
+    <section id="showcase" class="showcase" aria-labelledby="showcaseTitle">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <p class="eyebrow"><span class="dot" aria-hidden="true"></span><span data-i18n="show.kicker">لقطات من التطبيق</span></p>
+          <h2 id="showcaseTitle" data-i18n="show.title">ثلاث لقطات حيّة… نفس ما ستجده داخل التطبيق</h2>
+          <p class="sec-lead" data-i18n="show.lead">الصور التالية متحرّكة (GIF) ومأخوذة مباشرة من التطبيق: الصفحة الرئيسية، درس السيرفو SG90، ودرس محرّكات DC وجسر L298N.</p>
+        </header>
+
+        <div class="shots">
+          <!-- 01 · home -->
+          <figure class="shot reveal">
+            <div class="shot-bar">
+              <span class="shot-num" dir="ltr" aria-hidden="true">01</span>
+              <div class="shot-meta">
+                <h3 data-i18n="c1.title">الصفحة الرئيسية — نظرة عامة</h3>
+                <span class="shot-sub" data-i18n="c1.sub">مسار التعلّم</span>
+              </div>
+            </div>
+            <img class="shot-gif" src="assets/gif/01-home.gif" width="960" height="636" loading="lazy" decoding="async"
+                 alt="لقطة متحركة للصفحة الرئيسية لتطبيق ILY@5v999: شعار التطبيق، مسار التعلّم، وبطاقات درس السيرفو SG90 ومحرّكات DC وجسر L298N"
+                 data-i18n-alt="c1.alt">
+            <figcaption class="shot-cap" data-i18n="c1.desc">واجهة التطبيق كما تفتحها أول مرة: شعار التطبيق، مسار التعلّم، والانتقال السريع إلى الدرس الأول أو تحميل التطبيق.</figcaption>
+          </figure>
+
+          <!-- 02 · servo lesson -->
+          <figure class="shot accent-violet reveal">
+            <div class="shot-bar">
+              <span class="shot-num" dir="ltr" aria-hidden="true">02</span>
+              <div class="shot-meta">
+                <h3 data-i18n="c2.title">الدرس 07 — السيرفو SG90: حركة دقيقة</h3>
+                <span class="shot-sub" data-i18n="c2.sub">محاكي تفاعلي</span>
+              </div>
+            </div>
+            <img class="shot-gif" src="assets/gif/02-servo.gif" width="960" height="636" loading="lazy" decoding="async"
+                 alt="لقطة متحركة لدرس السيرفو SG90 داخل ILY@5v999: تحريك المنزلق من 0° إلى 180° وتغيّر زاوية السيرفو وإشارة PWM"
+                 data-i18n-alt="c2.alt">
+            <figcaption class="shot-cap" data-i18n="c2.desc">اسحب المنزلق لتغيير زاوية السيرفو من 0° إلى 180°، وشاهد ذراع الحاجز يتحرّك، وعرض النبضة PWM، وقراءة إشارة التحكّم تتغيّر مباشرة.</figcaption>
+          </figure>
+
+          <!-- 03 · motors lesson -->
+          <figure class="shot accent-teal reveal">
+            <div class="shot-bar">
+              <span class="shot-num" dir="ltr" aria-hidden="true">03</span>
+              <div class="shot-meta">
+                <h3 data-i18n="c3.title">الدرس 08 — محرّكات DC وجسر L298N: الروبوت المتحرّك</h3>
+                <span class="shot-sub" data-i18n="c3.sub">برنامج تلقائي</span>
+              </div>
+            </div>
+            <img class="shot-gif" src="assets/gif/03-motors.gif" width="960" height="636" loading="lazy" decoding="async"
+                 alt="لقطة متحركة لدرس محرّكات DC وجسر L298N داخل ILY@5v999: تشغيل البرنامج التلقائي وحركة الروبوت للأمام والخلف والالتفاف"
+                 data-i18n-alt="c3.alt">
+            <figcaption class="shot-cap" data-i18n="c3.desc">شغّل البرنامج التلقائي وشاهد الروبوت يتقدّم ويتحرّك للخلف ويلتفّ يمينًا ويسارًا، بينما تتحدّث حالة المنافذ وقراءة الجسر L298N في الوقت الحقيقي.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= download band ======================= -->
+    <section class="band reveal" aria-labelledby="bandTitle">
+      <div class="wrap band-inner">
+        <div class="band-copy">
+          <h2 id="bandTitle" data-i18n="band.title">جاهز تبدأ رحلتك؟</h2>
+          <p data-i18n="band.text">حمّل التطبيق على حاسوبك وابدأ من الدرس الأول: السيرفو SG90 ثم محرّكات DC وجسر L298N.</p>
+        </div>
+        <a class="dl-btn" href="https://github.com/iqgeming007-ctrl/ily5v999/releases/latest/download/ILY@5v999.exe" target="_blank" rel="noopener noreferrer" aria-label="تحميل تطبيق ILY@5v999 لويندوز (ملف exe)" data-i18n-aria="cta.aria">
+          <span class="dl-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11.5M7.5 11.5 12 16l4.5-4.5"/><path d="M4.5 19.5h15"/></svg>
+          </span>
+          <span class="dl-text">
+            <strong data-i18n="cta.label">تحميل التطبيق لويندوز</strong>
+            <small data-i18n="cta.note">الإصدار 1.5.0 · 64 بت · ≈ 214 ميغابايت</small>
+          </span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="f-brand">
+        <svg width="34" height="34" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+          <rect width="44" height="44" rx="13" fill="#F46B3C"/>
+          <path d="M10 23h7l3.2-8 4.8 15 3-7H34" stroke="#102A2B" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="34" cy="23" r="2.6" fill="#FFF7E8"/>
+        </svg>
+        <div>
+          <strong dir="ltr">ILY@5v999</strong>
+          <span data-i18n="brand.tag">مختبر الروبوتيك</span>
+        </div>
+      </div>
+
+      <p class="f-copy" data-i18n="footer.copy">© 2026 ILY@5v999 — جميع الحقوق محفوظة.</p>
+
+      <nav class="f-links" aria-label="Footer">
+        <a href="https://www.instagram.com/ilyasv999/" target="_blank" rel="noopener noreferrer" aria-label="حساب إنستغرام ilyasv999" data-i18n-aria="ig.aria">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.1" cy="6.9" r="1.1" fill="currentColor" stroke="none"/></svg>
+          <span dir="ltr">@ilyasv999</span>
+        </a>
+        <a href="https://github.com/iqgeming007-ctrl/ily5v999" target="_blank" rel="noopener noreferrer" aria-label="الكود المصدري على GitHub" data-i18n-aria="repo.aria">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8.5 7-5 5 5 5M15.5 7l5 5-5 5M13.6 4.5l-3.2 15"/></svg>
+          <span dir="ltr">GitHub</span>
+        </a>
+        <a href="#showcase" data-i18n="footer.shots">اللقطات</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="site.js" defer></script>
+</body>
+</html>
